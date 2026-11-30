@@ -1,20 +1,19 @@
 ﻿using PRG_MAUI_Car_Register.Model;
-using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Input;
 
 namespace PRG_MAUI_Car_Register.ViewModel
 {
     internal class MainPageViewModel : INotifyPropertyChanged
     {
+        private static MainPageViewModel _instance;
+        public static MainPageViewModel Instance => _instance ??= new MainPageViewModel();
         public event PropertyChangedEventHandler? PropertyChanged;
         ObservableCollection<Vehicle> vehicleList = new ObservableCollection<Vehicle>();
+
+        
+
         private string pickerTypeItem = "Bil";
         public string PickerTypeItem
         {
@@ -86,6 +85,21 @@ namespace PRG_MAUI_Car_Register.ViewModel
             collectionViewVehiclesItemsSource = vehicleList;
             RegisterBtnCommand = new Command(() => OnRegisterClicked());
             SearchBtnCommand = new Command(() => OnSearchClicked());
+
+
+            vehicleList.Add(new Car("Bil", "ABC123", "Volvo", "V60", "2020", 5));
+            vehicleList.Add(new Car("Bil", "KLM456", "BMW", "320I", "2019", 4));
+            vehicleList.Add(new Car("Bil", "XYZ789", "AUDI", "A4", "2021", 5));
+            vehicleList.Add(new Car("Bil", "DEF234", "VOLKSWAGEN", "GOLF", "2018", 5));
+            vehicleList.Add(new Car("Bil", "GHT567", "TOYOTA", "COROLLA", "2022", 5));
+
+            vehicleList.Add(new MC("MC", "JKL891", "YAMAHA", "MT07", "2020", "A"));
+            vehicleList.Add(new MC("MC", "MNP345", "HONDA", "CB650R", "2021", "A"));
+            vehicleList.Add(new MC("MC", "RST678", "KAWASAKI", "Z900", "2023", "A"));
+
+            vehicleList.Add(new Truck("Lastbil", "UVW912", "SCANIA", "R500", "2022", 25.5));
+            vehicleList.Add(new Truck("Lastbil", "BCD567", "VOLVO", "FH16", "2021", 30.0));
+
         }
 
         private void OnPickerChanged()
