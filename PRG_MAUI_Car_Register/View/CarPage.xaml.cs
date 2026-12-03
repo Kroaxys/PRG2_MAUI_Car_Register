@@ -7,6 +7,6 @@ public partial class CarPage : ContentPage
 	public CarPage()
 	{
 		InitializeComponent();
-        BindingContext = MainPageViewModel.Instance;
+        BindingContext = new CarPageViewModel();
     }
 }

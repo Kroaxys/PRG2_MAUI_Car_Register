@@ -8,14 +8,16 @@ using System.Diagnostics;
 
 namespace PRG_MAUI_Car_Register.ViewModel
 {
-    class CarPage
+    class CarPageViewModel
     {
         Page currentPage = Shell.Current.CurrentPage;
 
-        CarPage()
+        private static CarPageViewModel _instance;
+        public static CarPageViewModel Instance => _instance ??= new CarPageViewModel();
+
+        public CarPageViewModel()
         {
-            Debug.WriteLine("Currentpage object: ", currentPage);
-            Debug.WriteLine("CurrentPage name: ", currentPage.GetType().Name);
+            Debug.WriteLine("Testing my balls right now");
         }
 
     }
