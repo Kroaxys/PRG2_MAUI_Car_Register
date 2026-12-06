@@ -10,7 +10,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
         private static MainPageViewModel _instance;
         public static MainPageViewModel Instance => _instance ??= new MainPageViewModel();
         public event PropertyChangedEventHandler? PropertyChanged;
-        ObservableCollection<Vehicle> vehicleList = new ObservableCollection<Vehicle>();
+        public ObservableCollection<Vehicle> vehicleList { get; }
 
         
 
@@ -82,6 +82,7 @@ namespace PRG_MAUI_Car_Register.ViewModel
 
         public MainPageViewModel()
         {
+            vehicleList = new ObservableCollection<Vehicle>();
             collectionViewVehiclesItemsSource = vehicleList;
             RegisterBtnCommand = new Command(() => OnRegisterClicked());
             SearchBtnCommand = new Command(() => OnSearchClicked());

@@ -11,7 +11,7 @@
             HorizontalOptions="Center"
             FontSize="Header"/>
 
-            <CollectionView x:Name="collectionViewVehicles" ItemsSource="{Binding CollectionViewVehiclesItemsSource}">
+            <CollectionView x:Name="collectionViewVehicles" ItemsSource="{Binding sortedVehicleList}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Grid ColumnDefinitions="auto,auto,auto,auto,auto,auto" ColumnSpacing="5">
