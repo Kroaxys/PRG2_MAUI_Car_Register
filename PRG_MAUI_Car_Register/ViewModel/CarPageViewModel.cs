@@ -12,8 +12,6 @@ namespace PRG_MAUI_Car_Register.ViewModel
 {
     class CarPageViewModel
     {
-        Page currentPage = Shell.Current.CurrentPage;
-
         private static CarPageViewModel _instance;
         public static CarPageViewModel Instance => _instance ??= new CarPageViewModel();
         public ObservableCollection<Vehicle> sortedVehicleList { get; set; }

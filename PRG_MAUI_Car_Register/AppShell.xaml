@@ -17,7 +17,16 @@
             <ShellContent ContentTemplate="{DataTemplate local:CarPage}"/>
         </Tab>
     </FlyoutItem>
-    <MenuItem Text="Test"/>
+    <FlyoutItem Title="Truck">
+        <Tab>
+            <ShellContent ContentTemplate="{DataTemplate local:TruckPage}"/>
+        </Tab>
+    </FlyoutItem>
+    <FlyoutItem Title="MC">
+        <Tab>
+            <ShellContent ContentTemplate="{DataTemplate local:MCPage}"/>
+        </Tab>
+    </FlyoutItem>
 
     <!--<ShellContent
         Title="Home"

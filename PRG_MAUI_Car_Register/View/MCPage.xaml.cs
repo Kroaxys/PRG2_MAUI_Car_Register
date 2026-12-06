@@ -1,0 +1,12 @@
+using PRG_MAUI_Car_Register.ViewModel;
+
+namespace PRG_MAUI_Car_Register.View;
+
+public partial class MCPage : ContentPage
+{
+	public MCPage()
+	{
+		InitializeComponent();
+        BindingContext = new MCPageViewModel();
+    }
+}
