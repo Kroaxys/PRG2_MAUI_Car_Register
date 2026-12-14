@@ -1,0 +1,27 @@
+<ContentPage x:Class="PRG_MAUI_Car_Register.View.MCPage"
+             Title="MCPage">
+    <ScrollView>
+        <VerticalStackLayout>
+            <Label 
+            Text="Registered motorcycles:"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            FontSize="Header"/>
+            <CollectionView x:Name="collectionViewVehicles" ItemsSource="{Binding sortedVehicleList}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="auto,auto,auto,auto,auto,auto" ColumnSpacing="5">
+                            <!--string vehicleType, string registrationNumber, string manufacturer, string model, string year, int doors-->
+                            <Label Grid.Column="0" Text="{Binding VehicleType}"/>
+                            <Label Grid.Column="1" Text="{Binding RegistrationNumber}"/>
+                            <Label Grid.Column="2" Text="{Binding Manufacturer}"/>
+                            <Label Grid.Column="3" Text="{Binding Model}"/>
+                            <Label Grid.Column="4" Text="{Binding Year}"/>
+                            <Label Grid.Column="5" Text="{Binding Category}"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
